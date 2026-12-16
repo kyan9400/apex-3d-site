@@ -50,7 +50,7 @@ export function setLoadProgress(pct) {
 
 // While the loader covers the page, the chrome behind it can't be tabbed to (inert = not focusable,
 // not clickable). <main> stays usable: the hero headline shows above the curtain from the first paint.
-const behindLoader = document.querySelectorAll('.skip-link, header, .dots, .motion-toast');
+const behindLoader = document.querySelectorAll('.skip-link, header, .dots');
 // Exported: the 3D scene unlocks the page when the curtain lifts
 export function setBehindLoaderInert(on) {
   behindLoader.forEach((el) => (el.inert = on));

@@ -1,12 +1,4 @@
-/* ==========================================================================
-   MOTION PREFERENCE
-   Every visit starts in full motion: the 3D is the point of the site. Visitors
-   whose system asks for less motion (Windows: Settings → Accessibility →
-   Visual effects → Animation effects) get a one-time notice offering to calm
-   it down, and anyone can switch with the toggle. The choice is remembered.
-     ?motion=full / ?motion=reduced in the URL also works (handy for testing).
-   ========================================================================== */
-
+// Explicit URL and saved choices take precedence over the system setting.
 const KEY = 'apex-motion';
 const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,7 +38,7 @@ function applyChoice(value) {
 }
 
 const choice = readChoice();
-export const reducedMotion = choice === 'reduced';
+export const reducedMotion = choice === 'reduced' || (choice !== 'full' && systemReduced);
 
 // CSS uses this class instead of the media query, so the visitor's choice wins
 document.documentElement.classList.toggle('reduce-motion', reducedMotion);
@@ -55,27 +47,4 @@ export function motionControls() {
   const toggle = document.getElementById('motion-toggle');
   toggle.textContent = reducedMotion ? 'Turn on full motion' : 'Reduce motion';
   toggle.addEventListener('click', () => applyChoice(reducedMotion ? 'full' : 'reduced'));
-
-  // First visit with the system setting on: say the site plays full motion, offer to calm it down
-  if (systemReduced && !choice) {
-    const toast = document.getElementById('motion-toast');
-    toast.hidden = false;
-    document.getElementById('motion-full').addEventListener('click', () => applyChoice('reduced'));
-    document.getElementById('motion-dismiss').addEventListener('click', () => {
-      if (!saveChoice('full')) {
-        // storage blocked: keep the choice in the URL so a refresh doesn't ask again
-        const url = new URL(window.location.href);
-        url.searchParams.set('motion', 'full');
-        try {
-          history.replaceState(null, '', url);
-        } catch {
-          /* ignore: the toast will just come back next time */
-        }
-      }
-      // Hiding a focused button would drop keyboard focus to <body>: move it somewhere sensible
-      const hadFocus = toast.contains(document.activeElement);
-      toast.hidden = true;
-      if (hadFocus) document.querySelector('.nav__logo').focus({ preventScroll: true });
-    });
-  }
 }

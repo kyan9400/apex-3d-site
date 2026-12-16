@@ -311,6 +311,22 @@ button {
 .no-webgl .poster {
   display: block;
 }
+/* The static car cannot reframe itself around the headline like the live camera. */
+@media (min-aspect-ratio: 4/5) {
+  .no-webgl .poster {
+    background-size: 100% auto;
+    background-color: #07070a;
+  }
+  .no-webgl .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #07070af2, #07070abd 42%, transparent 68%);
+  }
+  .no-webgl .hero__title {
+    font-size: clamp(36px, 6.8vw, 118px);
+  }
+}
 .no-webgl .webgl {
   display: none;
 }
@@ -452,7 +468,7 @@ button.btn {
 }
 /* While the curtain is down only the headline shows. The rest powers on with the intro (ui.js),
    so nothing flashes on screen before the intro hides it */
-.loader:not(.is-done) ~ :is(.nav, .dots, .motion-toast),
+.loader:not(.is-done) ~ :is(.nav, .dots),
 .loader:not(.is-done) ~ #story :is(#hero .eyebrow, .hero__sub, .hero__actions, .hero__meta, .scroll-hint) {
   opacity: 0;
   visibility: hidden; /* hidden buttons can't be tabbed to either */
@@ -1583,35 +1599,7 @@ h2 {
   transition: none;
 }
 
-/* Motion toast + footer toggle */
-.motion-toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  z-index: 80;
-  display: grid;
-  gap: 12px;
-  width: min(440px, calc(100% - 32px));
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #121218;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  transform: translateX(-50%);
-  font-size: 14px;
-}
-.motion-toast[hidden] {
-  display: none;
-}
-.motion-toast p {
-  margin: 0;
-  color: var(--muted);
-}
-.motion-toast__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+/* Motion preference */
 .link-btn {
   /* 44px tall tap target; the negative margin keeps the visual size of a text link */
   display: inline-flex;

@@ -20,7 +20,7 @@ const gpu = probeGPU(); // checks for WebGL 2 and reads the GPU name, so the qua
 if (!gpu || (quality.software && !quality.forced)) {
   document.documentElement.classList.add('no-webgl'); // the poster image starts downloading now
   // no GPU: a still of the car instead of a slideshow drawn by the CPU
-  page.then((p) => (gpu ? p.showPoster() : p.showFatal('Your browser does not support WebGL 2, so the 3D car is hidden. The rest of the page still works.')));
+  page.then((p) => p.showPoster());
 } else {
   const go = () => {
     // Safety net: if the 3D download hangs (it never fails, it just never arrives), open the
